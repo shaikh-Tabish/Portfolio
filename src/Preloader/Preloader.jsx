@@ -1,15 +1,14 @@
-// Preloader.js
+
 import React, { useEffect, useState } from "react";
-import "./Preloader.css"; // Ensure you have styles for `.preloader-active` and `.preloader-exit`
+import "./Preloader.css"; 
 
 const Preloader = ({ loading }) => {
   const [greetingIndex, setGreetingIndex] = useState(0);
   const [showMainContent, setShowMainContent] = useState(false);
   
-  // List of greetings
   const greetings = [
     "Hello", "नमस्ते", "வணக்கம்", "Holla", 
-     "مرحبا", 'السلام عليكم'
+     "مرحبا", 'السلام عليكم',
   ];
 
   useEffect(() => {
@@ -18,14 +17,13 @@ const Preloader = ({ loading }) => {
         setGreetingIndex((prevIndex) => prevIndex + 1);
       } else {
         clearInterval(intervalId);
-        setTimeout(() => setShowMainContent(true), 2000); // Delay before showing main content
+        setTimeout(() => setShowMainContent(true), 2000);
       }
-    }, 500); // Adjust the interval time as needed (1 second per greeting)
+    }, 500);
 
     return () => clearInterval(intervalId);
   }, [greetingIndex, greetings.length]);
 
-  // If loading is finished and preloader is out, return nothing
   if (showMainContent) {
     return null;
   }
