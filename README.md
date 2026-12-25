@@ -2,6 +2,8 @@
 
 Personal portfolio website of **Mohd Tabish**, Full Stack Developer from Hyderabad, Telangana.
 
+**Live site:** https://mohd-tabish-portfolio.vercel.app/
+
 Built as a static site (`index.html` + `assets/`) — no build step or dependencies required.
 
 ## Included
