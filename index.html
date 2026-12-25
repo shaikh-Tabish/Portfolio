@@ -1,25 +1,387 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="src/assets/word.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mohd Tabish</title>
-    <style>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mohd Tabish — Full Stack Developer</title>
+<meta name="description" content="Portfolio of Mohd Tabish — Full Stack Developer from Hyderabad building web applications with Next.js, React.js, TypeScript, Node.js, Express.js, MongoDB, PostgreSQL and Prisma ORM." />
+<style>
+  :root {
+    --bg: #0b1020;
+    --bg2: #111a33;
+    --card: rgba(255,255,255,.045);
+    --border: rgba(255,255,255,.11);
+    --text: #f1f5f9;
+    --muted: #a5b4fc;
+    --muted2: #94a3b8;
+    --accent: #818cf8;
+    --accent2: #22d3ee;
+    --green: #34d399;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; font-family:"Segoe UI",Inter,system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { width:min(1140px,92%); margin:0 auto; }
+  header { position:sticky; top:0; z-index:50; backdrop-filter:blur(14px); background:rgba(11,16,32,.82); border-bottom:1px solid var(--border); }
+  .nav { display:flex; align-items:center; justify-content:space-between; padding:16px 0; }
+  .logo { font-weight:800; font-size:19px; letter-spacing:-.02em; }
+  .logo span { color:var(--accent); }
+  .links { display:flex; gap:24px; font-size:15px; color:var(--muted2); }
+  .links a:hover { color:#fff; }
+  .nav-actions { display:flex; gap:10px; align-items:center; }
+  .btn { display:inline-flex; align-items:center; gap:8px; padding:11px 20px; border-radius:12px; font-weight:650; font-size:15px; border:1px solid transparent; transition:.2s ease; cursor:pointer; }
+  .btn.primary { background:linear-gradient(135deg,#6366f1,#06b6d4); color:#fff; box-shadow:0 10px 30px rgba(99,102,241,.28); }
+  .btn.primary:hover { transform:translateY(-2px); box-shadow:0 14px 36px rgba(99,102,241,.4); }
+  .btn.ghost { border-color:var(--border); background:var(--card); color:var(--text); }
+  .btn.ghost:hover { border-color:var(--accent); background:rgba(129,140,248,.12); }
+  .btn.sm { padding:8px 14px; font-size:13.5px; border-radius:10px; }
 
-@import url('https://fonts.googleapis.com/css2?family=Birthstone&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Sofadi+One&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Artifika&family=Birthstone&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Sofadi+One&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Artifika&family=Birthstone&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Sofadi+One&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Artifika&family=Birthstone&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Satisfy&family=Sofadi+One&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Artifika&family=Birthstone&family=El+Messiri:wght@400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Satisfy&family=Sofadi+One&family=Sriracha&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap');
+  .hero { padding:86px 0 70px; position:relative; overflow:hidden; }
+  .hero::before { content:""; position:absolute; width:680px; height:680px; right:-160px; top:-220px; background:radial-gradient(circle,rgba(99,102,241,.28),transparent 65%); pointer-events:none; }
+  .hero::after { content:""; position:absolute; width:520px; height:520px; left:-180px; bottom:-260px; background:radial-gradient(circle,rgba(34,211,238,.16),transparent 65%); pointer-events:none; }
+  .hero-grid { display:grid; grid-template-columns:1.35fr .65fr; gap:50px; align-items:center; position:relative; }
+  .tag { display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:999px; border:1px solid rgba(52,211,153,.35); background:rgba(52,211,153,.1); color:var(--green); font-size:13px; font-weight:650; }
+  .dot { width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 10px var(--green); }
+  h1 { font-size:clamp(42px,6vw,68px); line-height:1.08; margin:20px 0 12px; letter-spacing:-.03em; }
+  h1 .grad { background:linear-gradient(90deg,#a5b4fc,#22d3ee); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .role { font-size:22px; color:var(--muted); font-weight:600; margin:0 0 18px; }
+  .intro { color:var(--muted2); font-size:17px; max-width:640px; margin:0 0 28px; }
+  .actions { display:flex; gap:12px; flex-wrap:wrap; }
+  .avatar-box { justify-self:center; position:relative; }
+  .avatar-ring { width:270px; height:270px; border-radius:50%; padding:6px; background:linear-gradient(135deg,#818cf8,#22d3ee); box-shadow:0 0 70px rgba(129,140,248,.28); }
+  .avatar { width:100%; height:100%; border-radius:50%; object-fit:cover; background:var(--bg2); display:block; }
+  .avatar-fallback { width:100%; height:100%; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:76px; font-weight:800; background:var(--bg2); color:var(--accent); }
 
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:56px; }
+  .stat { border:1px solid var(--border); background:var(--card); border-radius:16px; padding:18px 20px; }
+  .stat b { display:block; font-size:26px; letter-spacing:-.02em; }
+  .stat span { font-size:13.5px; color:var(--muted2); }
 
-      </style>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+  section { padding:74px 0; }
+  .eyebrow { color:var(--accent); font-weight:750; font-size:13px; letter-spacing:.15em; text-transform:uppercase; }
+  h2 { font-size:34px; margin:8px 0 8px; letter-spacing:-.02em; }
+  .sec-sub { color:var(--muted2); max-width:720px; margin:0 0 32px; }
+  .about { display:grid; grid-template-columns:1.2fr .8fr; gap:28px; }
+  .panel { border:1px solid var(--border); background:var(--card); border-radius:20px; padding:28px; }
+  .panel p { color:var(--muted2); margin:0 0 14px; }
+  .panel p:last-child { margin-bottom:0; }
+  .panel h3 { margin:0 0 14px; font-size:19px; }
+  .facts { list-style:none; padding:0; margin:0; }
+  .facts li { padding:11px 0; border-bottom:1px solid var(--border); color:var(--muted2); font-size:15px; display:flex; justify-content:space-between; gap:12px; }
+  .facts li:last-child { border:0; }
+  .facts b { color:var(--text); font-weight:600; text-align:right; }
+  .facts a:hover { color:var(--accent2); }
+
+  .skills-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .skill-card { border:1px solid var(--border); background:var(--card); border-radius:18px; padding:22px; }
+  .skill-card h3 { margin:0 0 14px; font-size:17px; color:var(--accent2); }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { font-size:13px; padding:6px 11px; border-radius:9px; background:rgba(129,140,248,.11); border:1px solid rgba(129,140,248,.22); color:#e0e7ff; }
+
+  .projects { display:grid; gap:22px; }
+  .project { border:1px solid var(--border); background:var(--card); border-radius:22px; padding:30px; display:grid; grid-template-columns:1.55fr .85fr; gap:28px; align-items:start; transition:.2s; }
+  .project:hover { border-color:rgba(129,140,248,.45); transform:translateY(-3px); }
+  .project h3 { font-size:23px; margin:0 0 6px; }
+  .project .line { color:var(--accent); font-size:14px; font-weight:650; margin:0 0 14px; }
+  .project p { color:var(--muted2); margin:0 0 16px; }
+  .bullets { margin:0 0 18px; padding-left:20px; color:var(--muted2); font-size:14.5px; }
+  .bullets li { margin-bottom:6px; }
+  .badge-row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+  .link-row { display:flex; gap:10px; flex-wrap:wrap; }
+  .project-side { border-left:1px solid var(--border); padding-left:26px; }
+  .project-side h4 { margin:0 0 12px; font-size:13px; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); }
+  .mini { display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid var(--border); font-size:14px; color:var(--muted2); gap:10px; }
+  .mini b { color:var(--text); text-align:right; }
+  .mini:last-child { border:0; }
+  .featured { border-color:rgba(129,140,248,.45); background:linear-gradient(135deg,rgba(99,102,241,.1),rgba(34,211,238,.05)); }
+
+  .edu-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .edu-card { border:1px solid var(--border); background:var(--card); border-radius:18px; padding:22px; }
+  .edu-card .year { font-size:12.5px; font-weight:700; color:var(--green); letter-spacing:.08em; text-transform:uppercase; }
+  .edu-card h3 { font-size:17px; margin:8px 0 6px; }
+  .edu-card p { color:var(--muted2); font-size:14px; margin:0; }
+  .certs { margin-top:22px; display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+  .certs .label { color:var(--muted); font-size:13px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-right:6px; }
+
+  .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+  form { display:grid; gap:14px; }
+  input, textarea { width:100%; padding:13px 15px; border-radius:12px; border:1px solid var(--border); background:rgba(255,255,255,.04); color:var(--text); font-family:inherit; font-size:15px; outline:none; }
+  input:focus, textarea:focus { border-color:var(--accent); }
+  textarea { min-height:130px; resize:vertical; }
+  label { font-size:13.5px; color:var(--muted); font-weight:600; }
+  .note { font-size:13px; color:var(--muted2); }
+  footer { border-top:1px solid var(--border); padding:28px 0; color:var(--muted2); font-size:14px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+  .reveal { opacity:0; transform:translateY(18px); transition:.55s ease; }
+  .reveal.show { opacity:1; transform:none; }
+  @media (max-width:960px) {
+    .hero-grid, .about, .project, .contact-grid { grid-template-columns:1fr; }
+    .skills-grid, .edu-grid { grid-template-columns:repeat(2,1fr); }
+    .avatar-box { justify-self:start; }
+    .avatar-ring { width:190px; height:190px; }
+    .project-side { border-left:0; border-top:1px solid var(--border); padding-left:0; padding-top:20px; }
+    .links { display:none; }
+  }
+  @media (max-width:600px) { .skills-grid, .stats, .edu-grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#home" class="logo">Mohd <span>Tabish</span></a>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn ghost sm" href="assets/Mohd-Tabish-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a class="btn primary sm" href="#contact">Hire Me</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag"><span class="dot"></span> Open to full-time roles &amp; projects</span>
+        <h1>Hi, I'm<br/><span class="grad">Mohd Tabish</span></h1>
+        <p class="role">Full Stack Developer</p>
+        <p class="intro">Entry-level Full Stack Developer with hands-on experience building web applications using Next.js, TypeScript, React.js, Node.js and Express.js — from responsive interfaces to REST APIs, databases and email integrations.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">View My Work →</a>
+          <a class="btn ghost" href="assets/Mohd-Tabish-Resume.pdf" target="_blank" rel="noopener">Download Resume</a>
+          <a class="btn ghost" href="https://github.com/shaikh-Tabish" target="_blank" rel="noopener">GitHub Profile</a>
+        </div>
+      </div>
+      <div class="avatar-box">
+        <div class="avatar-ring">
+          <img class="avatar" src="assets/Tabish-latest.jpeg" alt="Mohd Tabish" onerror="this.onerror=null;this.src='assets/Tabish.jpg'" />
+        </div>
+      </div>
+    </div>
+    <div class="wrap stats">
+      <div class="stat"><b>2+</b><span>Full-Stack Projects Built</span></div>
+      <div class="stat"><b>Next.js</b><span>TypeScript · React · Node</span></div>
+      <div class="stat"><b>5</b><span>Skill Areas (Frontend to DB)</span></div>
+      <div class="stat"><b>BCA 2025</b><span>Shibli National College</span></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="eyebrow">About Me</div>
+      <h2>What I do</h2>
+      <p class="sec-sub">I enjoy turning ideas into complete, usable software — not just prototypes.</p>
+      <div class="about">
+        <div class="panel reveal">
+          <h3>Professional summary</h3>
+          <p>Entry-level <b>Full Stack Developer</b> with hands-on experience building web application projects using <b>Next.js, TypeScript, React.js, Node.js and Express.js</b>.</p>
+          <p>Familiar with REST API development, CRUD operations, database design and ORM workflows using <b>MongoDB, PostgreSQL and Prisma ORM</b>. Worked with the <b>Resend API</b> for email functionality and modern frontend tools including <b>Tailwind CSS and Bootstrap</b>.</p>
+          <p>Comfortable with Git/GitHub, debugging and developing responsive user interfaces. Currently based in <b>Hyderabad, Telangana</b> and looking to kick-start my career as a Full Stack Developer.</p>
+        </div>
+        <div class="panel reveal">
+          <h3>Quick facts</h3>
+          <ul class="facts">
+            <li><span>Name</span><b>Mohd Tabish</b></li>
+            <li><span>Role</span><b>Full Stack Developer</b></li>
+            <li><span>Location</span><b>Hyderabad, Telangana</b></li>
+            <li><span>Education</span><b>BCA · 2025</b></li>
+            <li><span>Email</span><b><a href="mailto:tabishshaikh270@gmail.com">tabishshaikh270@gmail.com</a></b></li>
+            <li><span>Phone</span><b><a href="tel:+919161662249">+91 9161662249</a></b></li>
+            <li><span>GitHub</span><b><a href="https://github.com/shaikh-Tabish" target="_blank" rel="noopener">@shaikh-Tabish</a></b></li>
+            <li><span>LinkedIn</span><b><a href="https://www.linkedin.com/in/mohd-tabish-5b5110231" target="_blank" rel="noopener">Connect ↗</a></b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="eyebrow">Technical Skills</div>
+      <h2>My tech stack</h2>
+      <p class="sec-sub">Every technology listed here comes from my resume and the projects I've actually built.</p>
+      <div class="skills-grid">
+        <div class="skill-card reveal"><h3>Frontend</h3><div class="chips"><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">JavaScript (ES6+)</span><span class="chip">TypeScript</span><span class="chip">React.js</span><span class="chip">Next.js</span><span class="chip">Tailwind CSS</span><span class="chip">Bootstrap</span><span class="chip">Responsive Web Design</span></div></div>
+        <div class="skill-card reveal"><h3>Backend</h3><div class="chips"><span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">REST APIs</span><span class="chip">API Integration</span><span class="chip">Routing</span><span class="chip">Middleware</span><span class="chip">CRUD Operations</span></div></div>
+        <div class="skill-card reveal"><h3>Databases &amp; ORM</h3><div class="chips"><span class="chip">MongoDB</span><span class="chip">PostgreSQL</span><span class="chip">SQL</span><span class="chip">MySQL</span><span class="chip">Prisma ORM</span><span class="chip">Database Schema &amp; Migrations</span></div></div>
+        <div class="skill-card reveal"><h3>APIs &amp; Application Concepts</h3><div class="chips"><span class="chip">Resend API</span><span class="chip">Authentication</span><span class="chip">Authorization</span><span class="chip">Form Handling</span><span class="chip">Client-Server Architecture</span></div></div>
+        <div class="skill-card reveal"><h3>Tools</h3><div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span><span class="chip">MySQL Workbench</span><span class="chip">Browser Developer Tools</span><span class="chip">MS Office (Word, Excel, PowerPoint)</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="eyebrow">Projects</div>
+      <h2>Things I've built</h2>
+      <p class="sec-sub">Complete applications with real features, real databases, and production deployment experience.</p>
+      <div class="projects">
+
+        <article class="project featured reveal">
+          <div>
+            <h3>Employee Management System</h3>
+            <p class="line">Full-Stack · Live on Vercel</p>
+            <p>A full-stack employee management application with a modern interface, verified signup, secure login, employee record management workflows and an authorized admin console.</p>
+            <ul class="bullets">
+              <li>Employee record management and CRUD operations with auto-incrementing <code>EMP-101</code> IDs</li>
+              <li>MongoDB data modelling and database access with Prisma ORM</li>
+              <li>Resend API integration for email OTP verification and password reset</li>
+              <li>Attendance, leave, payroll, expenses, performance, helpdesk &amp; admin controls</li>
+            </ul>
+            <div class="badge-row"><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">MongoDB</span><span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">Prisma ORM</span><span class="chip">Resend API</span></div>
+            <div class="link-row">
+              <a class="btn primary sm" href="https://employee-managment-nine.vercel.app" target="_blank" rel="noopener">Live Demo ↗</a>
+              <a class="btn ghost sm" href="https://github.com/shaikh-Tabish/Employee-Managment" target="_blank" rel="noopener">Source Code ↗</a>
+            </div>
+          </div>
+          <div class="project-side">
+            <h4>Project links</h4>
+            <div class="mini"><span>Live site</span><b><a href="https://employee-managment-nine.vercel.app" target="_blank" rel="noopener">Vercel ↗</a></b></div>
+            <div class="mini"><span>GitHub repo</span><b><a href="https://github.com/shaikh-Tabish/Employee-Managment" target="_blank" rel="noopener">Employee-Managment ↗</a></b></div>
+            <div class="mini"><span>Database</span><b>MongoDB + Prisma</b></div>
+            <div class="mini"><span>Email</span><b>Resend API</b></div>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div>
+            <h3>GasFlow — Commercial Gas Management System</h3>
+            <p class="line">Full-Stack · Next.js + Express Monorepo</p>
+            <p>A web application concept supporting commercial LPG cylinder booking and delivery operations for hotels, restaurants and industrial kitchens.</p>
+            <ul class="bullets">
+              <li>Next.js + TypeScript frontend and Node.js/Express.js REST API backend</li>
+              <li>Backend modules and REST workflows for customers, inventory, orders, deliveries, invoices and payments</li>
+              <li>PostgreSQL data access with Prisma schema and migration workflows</li>
+              <li>Role-based access control and dual-state cylinder inventory tracking</li>
+            </ul>
+            <div class="badge-row"><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">PostgreSQL</span><span class="chip">Prisma ORM</span></div>
+            <div class="link-row">
+              <a class="btn ghost sm" href="https://github.com/shaikh-Tabish/GasFlow" target="_blank" rel="noopener">Source Code ↗</a>
+            </div>
+          </div>
+          <div class="project-side">
+            <h4>Project highlights</h4>
+            <div class="mini"><span>Architecture</span><b>Monorepo (UI + API)</b></div>
+            <div class="mini"><span>Database</span><b>PostgreSQL</b></div>
+            <div class="mini"><span>ORM</span><b>Prisma</b></div>
+            <div class="mini"><span>Access levels</span><b>3 roles</b></div>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div>
+            <h3>CRUD Applications</h3>
+            <p class="line">JavaScript · Fundamentals</p>
+            <p>Hands-on CRUD application built to practice core create, read, update and delete operations and frontend workflows.</p>
+            <div class="badge-row"><span class="chip">JavaScript</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">CRUD</span></div>
+            <div class="link-row">
+              <a class="btn ghost sm" href="https://github.com/shaikh-Tabish/CRUD-APPLICATIONS-" target="_blank" rel="noopener">Source Code ↗</a>
+            </div>
+          </div>
+          <div class="project-side">
+            <h4>Details</h4>
+            <div class="mini"><span>Language</span><b>JavaScript</b></div>
+            <div class="mini"><span>Type</span><b>Fundamentals</b></div>
+            <div class="mini"><span>Stars</span><b>1</b></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <div class="eyebrow">Education &amp; Certifications</div>
+      <h2>Academic background</h2>
+      <p class="sec-sub">My education and certifications from my resume.</p>
+      <div class="edu-grid">
+        <div class="edu-card reveal">
+          <span class="year">2025 · CGPA 7.1/10</span>
+          <h3>Bachelor of Computer Applications (BCA)</h3>
+          <p>Shibli National College, Maharaja Suheldev University, Azamgarh</p>
+        </div>
+        <div class="edu-card reveal">
+          <span class="year">2022 · 71%</span>
+          <h3>Intermediate (Class XII)</h3>
+          <p>Deep Niketan SS IC, Kamaluddinpur, Chirayakot, Mau</p>
+        </div>
+        <div class="edu-card reveal">
+          <span class="year">2020 · 73%</span>
+          <h3>High School (Class X)</h3>
+          <p>CCSKI College, Edilpur, Jahanaganj, Azamgarh</p>
+        </div>
+      </div>
+      <div class="certs reveal">
+        <span class="label">Certifications</span>
+        <span class="chip">CCC Certificate</span>
+        <span class="chip">O Level Certificate</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="eyebrow">Contact</div>
+      <h2>Let's connect</h2>
+      <p class="sec-sub">Have a project, internship, or question? Send a message or reach out directly.</p>
+      <div class="contact-grid">
+        <div class="panel reveal">
+          <h3>Get in touch</h3>
+          <p>Fill this in and your email app will open with the message ready to send.</p>
+          <form id="contactForm">
+            <div><label for="name">Your name</label><input id="name" required placeholder="Your name" /></div>
+            <div><label for="email">Your email</label><input id="email" type="email" required placeholder="you@example.com" /></div>
+            <div><label for="msg">Message</label><textarea id="msg" required placeholder="Tell me about your project or opportunity..."></textarea></div>
+            <button class="btn primary" type="submit">Send Message →</button>
+            <span class="note">Or email directly: <a href="mailto:tabishshaikh270@gmail.com">tabishshaikh270@gmail.com</a></span>
+          </form>
+        </div>
+        <div class="panel reveal">
+          <h3>Elsewhere</h3>
+          <ul class="facts">
+            <li><span>Location</span><b>Hyderabad, Telangana</b></li>
+            <li><span>Email</span><b><a href="mailto:tabishshaikh270@gmail.com">tabishshaikh270@gmail.com ↗</a></b></li>
+            <li><span>Phone</span><b><a href="tel:+919161662249">+91 9161662249 ↗</a></b></li>
+            <li><span>LinkedIn</span><b><a href="https://www.linkedin.com/in/mohd-tabish-5b5110231" target="_blank" rel="noopener">mohd-tabish-5b5110231 ↗</a></b></li>
+            <li><span>GitHub</span><b><a href="https://github.com/shaikh-Tabish" target="_blank" rel="noopener">github.com/shaikh-Tabish ↗</a></b></li>
+            <li><span>Instagram</span><b><a href="https://www.instagram.com/shk__tabish" target="_blank" rel="noopener">@shk__tabish ↗</a></b></li>
+            <li><span>Resume</span><b><a href="assets/Mohd-Tabish-Resume.pdf" target="_blank" rel="noopener">Download PDF ↗</a></b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;width:min(1140px,92%);margin:0 auto">
+    <span>© <span id="year"></span> Mohd Tabish. Full Stack Developer.</span>
+    <a href="https://github.com/shaikh-Tabish" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.getElementById('contactForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const msg = document.getElementById('msg').value.trim();
+    const subject = encodeURIComponent('Portfolio message from ' + name);
+    const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + msg);
+    window.location.href = 'mailto:tabishshaikh270@gmail.com?subject=' + subject + '&body=' + body;
+  });
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('show'); obs.unobserve(en.target); } });
+  }, { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach((el) => obs.observe(el));
+</script>
+</body>
 </html>
